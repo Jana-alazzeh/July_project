@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Employee>
+@{
+
+	ViewData["Title"] = "Employee";
+}
+
+
+<br />
+<br />
+<br />
+<a class="btn btn-secondary" asp-action="Create" asp-controller="Employee" >  Create New Employee</a>
+
+<br />
+<p> Employee Table in Coderz</p>
+<table class="table table-hover">
+	<thead>
+<tr>
+	<th>Employee number</th>
+	<th>Employee Image</th>
+	<th>Employee Name</th>
+	<th>Employee Salary</th>
+	<th>Employee Hire Date</th>
+	<th>Employee Country</th>
+	<th>Employee Department</th>
+	<th style="text-align:center" colspan="2">Action</th>
+
+</tr>
+
+	</thead>
+	<tbody>
+		@{
+
+			int counter = 1;
+		}
+		@foreach (var data in Model)
+		{
+			<tr>
+				<td>@counter</td>
+				<td><img style="text-align:center; width:60px; height:60px; border-radius:40%; object-fit:cover;"  src="~/Uploade/image/@data.Image_Name"/></td>
+				<td>@data.Employee_Name</td>
+				<td>@data.Employee_Salary</td>
+				<td>@data.Employee_Hire_date.ToString("dd-MM-yyyy")</td>
+				<td>@data.Employee_country</td>
+				<td>@data.Department?.Department_Name</td>
+				<td><a  class="btn btn-info" asp-action ="edit" asp-controller="employee" asp-route-id="@data.Employee_ID">Edit</a></td>
+				<td><a class="btn btn-danger" asp-action="delete" asp-controller="employee" asp-route-id="@data.Employee_ID">Delete</a></td>
+
+
+			</tr>
+			counter ++;
+		}
+
+
+	</tbody>
+
+
+</table>

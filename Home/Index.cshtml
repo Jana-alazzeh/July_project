@@ -1,0 +1,20 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizar
+
+@{
+    ViewData["Title"] = "Index Page";
+}
+
+
+<div class="text-center">
+    <h1 class="text-info">@Localizar["Welcome"]</h1>
+</div>
+@* 
+<p>@ViewBag.name</p>
+<h3>@ViewBag.date</h3>
+
+<br />
+
+<hr />
+
+<h3>@ViewData["Department"] </h3> *@

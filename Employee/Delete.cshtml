@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Delete Employee";
+
+}
+@model Employee
+<div style="text-align:center;padding:50px 0">
+<h2 class="text-info">Confirm To Delete</h2>
+</div>
+<h3>Are You Sure To Delete @Model.Employee_Name</h3>
+
+<hr />
+<div>
+    <strong>Email:@Model.Employee_Email</strong><br />
+    <strong>Department:@Model.Department?.Department_Name</strong><br />
+    <strong>Phone:@Model.Employee_Phone</strong><br />
+    <strong>Country:@Model.Employee_country</strong><br />
+
+
+</div>
+<br />
+<form asp-action="Delete" asp-controller="Employee" method="post" onsubmit="return del_conf();">
+    <span>@Html.AntiForgeryToken()</span>
+    <input type="hidden" asp-for=Employee_ID />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="index" asp-controller="Employee" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts
+{
+    <script>
+        function del_conf() {
+          return confirm("هل انت متأكد من حذف هذا الموظف؟؟")
+        }
+    </script>
+
+
+}

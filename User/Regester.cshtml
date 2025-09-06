@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Regester";
+}
+@model RegesterModel
+
+
+<h2>User Registration</h2>
+@Html.AntiForgeryToken()
+
+<form asp-action="Regester" asp-controller="User" method="post" role="form">
+
+    <div class="form-group">
+        <label asp-for="User_Name"></label>
+        <input asp-for="User_Name" type="text" class="form-control" placeholder="Enter User Name...." />
+        <span class="text-danger" asp-validation-for="User_Name"></span>
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label asp-for="User_Email"></label>
+        <input asp-for="User_Email" type="email" class="form-control" placeholder="Enter User Email...." />
+        <span class="text-danger" asp-validation-for="User_Email"></span>
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password" class="form-control" placeholder="Enter Password...." />
+        <span class="text-danger" asp-validation-for="Password"></span>
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label asp-for="Confirm_Password"></label>
+        <input asp-for="Confirm_Password" type="password" class="form-control" placeholder="Confirm Password...." />
+        <span class="text-danger" asp-validation-for="Confirm_Password"></span>
+    </div>
+    <br />
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-warning">Register</button>
+    </div>
+</form>
+
+ @section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

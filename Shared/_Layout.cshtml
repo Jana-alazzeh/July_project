@@ -1,0 +1,99 @@
+﻿@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> Localizar
+
+<!DOCTYPE html>
+<html lang="@System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName"
+      dir="@(System.Threading.Thread.CurrentThread.CurrentCulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Localizar["Coderz Hr"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/July_Team.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">@Localizar["Coderz Hr"]</a>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">@Localizar["Home"]</a>
+                        </li>
+                        
+               
+                    @if(SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Employee" asp-action="Index">@Localizar["Employees"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="User" asp-action="Create_Role">@Localizar["Role"]</a>
+                        </li>}
+                    </ul>
+                </div>
+                <div>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        var User_Data = await UserManager.GetUserAsync(User);
+                        <span class="text-secondary">@User_Data.UserName   |</span>
+                    }
+
+
+
+                </div>
+
+                <div>
+                    @{
+                        var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+                    }
+                    @if (currentCulture.StartsWith("ar"))
+                    {
+                        <a class="btn btn-info" asp-action="ChangeLanguage" asp-controller="Home" asp-route-culture="en"
+                           asp-route-returnUrl="@Context.Request.Path">English</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-info" asp-action="ChangeLanguage" asp-controller="Home" asp-route-culture="ar"
+                           asp-route-returnUrl="@Context.Request.Path">Arabic</a>
+                    }
+                </div>
+
+                <div>
+                    @if(SignInManager.IsSignedIn(User))
+                    {
+                        <a style="margin:0 10px" class="btn btn-warning" asp-action="Logout" asp-controller="User">Logout</a>
+
+                    }
+                    else
+                    {
+                        <a style="margin:0 10px" class="btn btn-secondary" asp-action="Login" asp-controller="User">Login</a>
+                    }
+                   
+                    
+
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; @DateTime.Now.Year - @Localizar["Coderz Hr"]
+        </div>
+    </footer>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
